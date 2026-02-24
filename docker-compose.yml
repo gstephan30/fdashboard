@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    container_name: dashboard_api
+    networks:
+      - n8n_data_bridge  
+    restart: always
+    env_file: ./backend/.env
+    ports:
+      - "8050:8050"
+
+  frontend:
+    build: ./frontend
+    container_name: dashboard_ui
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - n8n_data_bridge
+    restart: always
+
+networks:
+  n8n_data_bridge:
+    external: true
+    name: n8n-automation_n8n_network  
